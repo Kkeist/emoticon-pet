@@ -1,0 +1,6 @@
+node_modules/
+dist/
+user-data/
+预览/
+项目索引.md
+*.log

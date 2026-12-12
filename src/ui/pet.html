@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="bw-light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="only light">
+  <title>emoticon pet</title>
+  <link rel="icon" type="image/png" href="../../assets/icons/app.png">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./pet.css">
+</head>
+<body>
+  <div id="petRoot" class="pet-root">
+    <div class="pet-stage">
+      <div id="faceBox" class="pet-face">
+        <span id="charNameTag" class="pet-name" data-i18n-title="戳一下说话">角色</span>
+        <span id="kaomojiText" class="pet-kaomoji" data-i18n-title="点击输入">:3</span>
+      </div>
+
+      <div class="pet-right">
+        <div id="bubbleWrap" class="pet-bubble-wrap hidden">
+          <div class="pet-bubble">
+            <button id="btnDismissBubble" class="bubble-close" data-i18n-title="收起">×</button>
+            <div id="bubbleText" class="bubble-text"></div>
+          </div>
+        </div>
+
+        <div id="inputPanel" class="pet-input-panel hidden">
+          <textarea id="chatInput" class="pet-textarea" rows="1" data-i18n-placeholder="说点什么…" placeholder="说点什么…"></textarea>
+          <button id="btnSend" class="send-btn" data-i18n="发">发</button>
+          <button id="btnStop" class="send-btn hidden" data-i18n="停">停</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="petMenu" class="pet-menu hidden">
+      <button id="menuLook" class="pet-menu-item" type="button" data-i18n="看屏幕">看屏幕</button>
+      <button id="menuDelLast" class="pet-menu-item" type="button" data-i18n="删除上一条">删除上一条</button>
+      <button id="menuManager" class="pet-menu-item" type="button" data-i18n="打开管理器">打开管理器</button>
+      <button id="menuPin" class="pet-menu-item" type="button">置顶 ✓</button>
+      <div class="pet-menu-sep"></div>
+      <button id="menuClose" class="pet-menu-item danger" type="button" data-i18n="关闭">关闭</button>
+    </div>
+  </div>
+
+  <script src="./i18n.js"></script>
+  <script src="./pet.js"></script>
+</body>
+</html>

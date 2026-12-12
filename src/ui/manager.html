@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="bw-light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="only light">
+  <title>emoticon pet</title>
+  <link rel="icon" type="image/png" href="../../assets/icons/app.png">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./manager.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-title">emoticon pet</div>
+        <div class="sidebar-header-actions">
+          <button id="btnLangToggle" class="btn btn-sm" title="Switch Language">EN</button>
+          <button id="btnNewChar" class="btn btn-primary btn-sm" data-i18n="+ 新建">+ 新建</button>
+        </div>
+      </div>
+
+      <div id="charList" class="char-list"></div>
+
+      <div class="sidebar-footer">
+        <button id="btnOpenSettings" class="nav-btn" data-i18n="设置">设置</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <section id="viewChar" class="panel">
+        <header class="panel-header">
+          <div class="header-left">
+            <h1 id="activeCharTitle" class="panel-title" data-i18n="角色">角色</h1>
+            <div class="tab-group">
+              <button id="tabMessages" class="tab-btn active" data-i18n="消息">消息</button>
+              <button id="tabProfile" class="tab-btn" data-i18n="设定">设定</button>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button id="btnTogglePet" class="btn btn-primary" data-i18n="打开">打开</button>
+            <button id="btnLookScreenMgr" class="btn" data-i18n="看屏幕">看屏幕</button>
+          </div>
+        </header>
+
+        <div id="subMessages" class="sub-panel">
+          <div class="msg-toolbar">
+            <div class="msg-meta" id="msgCountText">0</div>
+            <div class="msg-toolbar-btns">
+              <button id="btnToggleSummary" class="btn btn-sm" data-i18n="摘要">摘要</button>
+              <button id="btnTogglePrompt" class="btn btn-sm" data-i18n="Prompt">Prompt</button>
+              <button id="btnCompressNow" class="btn btn-sm" data-i18n="压缩">压缩</button>
+              <button id="btnClearMsgs" class="btn btn-sm btn-danger-ghost" data-i18n="清空">清空</button>
+            </div>
+          </div>
+
+          <div id="summaryBox" class="summary-box hidden">
+            <div class="summary-head">
+              <span data-i18n="摘要">摘要</span>
+              <button id="btnSaveSummary" class="btn btn-sm btn-primary" data-i18n="保存">保存</button>
+            </div>
+            <textarea id="summaryInput" class="field-textarea" rows="3" data-i18n-placeholder="暂无摘要" placeholder="暂无摘要"></textarea>
+          </div>
+
+          <div id="promptBox" class="summary-box hidden">
+            <div class="summary-head">
+              <span id="promptMeta" data-i18n="实际 Prompt">实际 Prompt</span>
+              <div style="display:flex;gap:6px;">
+                <button id="btnRefreshPrompt" class="btn btn-sm" data-i18n="刷新">刷新</button>
+                <button id="btnCopyPrompt" class="btn btn-sm" data-i18n="复制">复制</button>
+              </div>
+            </div>
+            <pre id="promptPreview" class="context-preview prompt-preview"></pre>
+          </div>
+
+          <div id="msgList" class="msg-list"></div>
+
+          <div class="composer">
+            <textarea id="mgrChatInput" class="composer-input" rows="2" data-i18n-placeholder="说点什么…" placeholder="说点什么…"></textarea>
+            <div class="composer-actions">
+              <button id="btnMgrSend" class="btn btn-primary" data-i18n="发送">发送</button>
+              <button id="btnMgrStop" class="btn hidden" data-i18n="停止">停止</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="subProfile" class="sub-panel hidden">
+          <div class="form-scroll">
+            <div class="form-row-2">
+              <label class="field">
+                <span class="field-label" data-i18n="名字">名字</span>
+                <input id="editName" class="field-input" type="text">
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="默认表情">默认表情</span>
+                <select id="editDefaultKaomoji" class="field-select"></select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field-label" data-i18n="角色设定">角色设定</span>
+              <textarea id="editCharPrompt" class="field-textarea" rows="8"></textarea>
+            </label>
+
+            <label class="field">
+              <span class="field-label" data-i18n="用户设定">用户设定</span>
+              <textarea id="editUserPrompt" class="field-textarea" rows="4"></textarea>
+            </label>
+
+            <div class="form-row-2">
+              <label class="field">
+                <span class="field-label" data-i18n="单独模型">单独模型</span>
+                <input id="editModelOverride" class="field-input" type="text" data-i18n-placeholder="留空用默认" placeholder="留空用默认">
+              </label>
+              <div class="field">
+                <span class="field-label" data-i18n="自动搭话">自动搭话</span>
+                <div class="inline-control">
+                  <label class="check-label">
+                    <input id="editProactive" type="checkbox">
+                    <span data-i18n="开启">开启</span>
+                  </label>
+                  <span class="muted-label" data-i18n="每">每</span>
+                  <input id="editProactiveMin" class="field-input num-sm" type="number" min="1" max="180">
+                  <span class="muted-label" data-i18n="分钟">分钟</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <div class="form-footer-left">
+                <button id="btnSaveChar" class="btn btn-primary" title="Ctrl+S" data-i18n="保存">保存</button>
+                <button id="btnCreateCharShortcut" class="btn" data-i18n="创建快捷方式">创建快捷方式</button>
+              </div>
+              <button id="btnDeleteChar" class="btn btn-danger-ghost" data-i18n="删除角色">删除角色</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="viewSettings" class="panel hidden">
+        <header class="panel-header">
+          <div class="header-left">
+            <h1 class="panel-title" data-i18n="设置">设置</h1>
+          </div>
+          <div class="header-actions">
+            <button id="btnSaveSettings" class="btn btn-primary" title="Ctrl+S" data-i18n="保存">保存</button>
+          </div>
+        </header>
+
+        <div class="form-scroll">
+          <div class="settings-card">
+            <h2 class="card-title" data-i18n="模型">模型</h2>
+            <div class="form-row-2">
+              <label class="field">
+                <span class="field-label" data-i18n="服务商">服务商</span>
+                <select id="setProvider" class="field-select"></select>
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="地址">地址</span>
+                <input id="setUrl" class="field-input" type="text" placeholder="http://127.0.0.1:1234/v1">
+              </label>
+            </div>
+
+            <div class="form-row-2">
+              <label class="field">
+                <span class="field-label" data-i18n="密钥">密钥</span>
+                <div class="input-with-btn">
+                  <input id="setApiKey" class="field-input" type="password" data-i18n-placeholder="本地可留空" placeholder="本地可留空">
+                  <button id="btnToggleKey" class="btn btn-sm" type="button" data-i18n="显示">显示</button>
+                </div>
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="模型">模型</span>
+                <div class="input-with-btn">
+                  <input id="setModel" class="field-input" type="text" list="modelSuggestions">
+                  <datalist id="modelSuggestions"></datalist>
+                  <button id="btnFetchModels" class="btn btn-sm" type="button" data-i18n="拉取">拉取</button>
+                </div>
+              </label>
+            </div>
+
+            <div class="form-row-3">
+              <label class="field">
+                <span class="field-label" data-i18n="温度">温度</span>
+                <input id="setTemp" class="field-input" type="number" step="0.05" min="0" max="2">
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="最大字数">最大字数</span>
+                <input id="setMaxTokens" class="field-input" type="number" min="30" max="1024">
+              </label>
+              <div class="field">
+                <span class="field-label" data-i18n="关闭思考">关闭思考</span>
+                <label class="check-label check-box-tall">
+                  <input id="setDisableThinking" type="checkbox">
+                  <span data-i18n="开启">开启</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="inline-actions">
+              <button id="btnTestLlm" class="btn" type="button" data-i18n="测试连接">测试连接</button>
+              <span id="llmTestStatus" class="status-note"></span>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h2 class="card-title" data-i18n="自动压缩">自动压缩</h2>
+            <div class="form-row-3">
+              <div class="field">
+                <span class="field-label" data-i18n="开关">开关</span>
+                <label class="check-label check-box-tall">
+                  <input id="setCompressEnabled" type="checkbox">
+                  <span data-i18n="开启">开启</span>
+                </label>
+              </div>
+              <label class="field">
+                <span class="field-label" data-i18n="触发条数">触发条数</span>
+                <input id="setCompressThreshold" class="field-input" type="number" min="8" max="200">
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="保留条数">保留条数</span>
+                <input id="setCompressKeep" class="field-input" type="number" min="4" max="100">
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h2 class="card-title" data-i18n="屏幕感知">屏幕感知</h2>
+            <div class="check-stack">
+              <label class="check-label">
+                <input id="setSenseWindow" type="checkbox">
+                <span data-i18n="读取当前窗口">读取当前窗口</span>
+              </label>
+              <label class="check-label">
+                <input id="setSenseOcr" type="checkbox">
+                <span data-i18n="识别屏幕文字">识别屏幕文字</span>
+              </label>
+              <label class="check-label">
+                <input id="setAutoOcr" type="checkbox">
+                <span data-i18n="发消息时自动看屏">发消息时自动看屏</span>
+              </label>
+            </div>
+            <div class="inline-actions">
+              <button id="btnTestContext" class="btn" type="button" data-i18n="测试读取">测试读取</button>
+            </div>
+            <pre id="contextPreview" class="context-preview hidden"></pre>
+          </div>
+
+          <div class="settings-card">
+            <h2 class="card-title" data-i18n="快捷方式">快捷方式</h2>
+            <label class="field">
+              <span class="field-label" data-i18n="存放目录">存放目录</span>
+              <div class="input-with-btn">
+                <input id="setShortcutDir" class="field-input" type="text">
+                <button id="btnPickShortcutDir" class="btn btn-sm" type="button" data-i18n="选择">选择</button>
+              </div>
+            </label>
+            <div class="inline-actions">
+              <button id="btnOpenShortcutDir" class="btn" type="button" data-i18n="打开目录">打开目录</button>
+              <button id="btnCreateMgrShortcut" class="btn" type="button" data-i18n="管理器快捷方式">管理器快捷方式</button>
+              <span id="shortcutStatus" class="status-note"></span>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <div class="form-row-2">
+              <label class="field">
+                <span class="field-label" data-i18n="主题">主题</span>
+                <select id="setTheme" class="field-select">
+                  <option value="bw-light" data-i18n="黑白">黑白</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="语言">语言</span>
+                <select id="setLang" class="field-select">
+                  <option value="zh">中文</option>
+                  <option value="en">English</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div id="creditCard" class="credit-card">
+            <img id="creditAvatar" class="credit-avatar" src="../../assets/credit/kk-avatar.png" alt="avatar">
+            <div class="credit-text">
+              <div id="creditLine1" class="credit-line1">哐哐哐況 制作。</div>
+              <div class="credit-line2">
+                <span id="creditLine2">全网同名，更多好玩的请前往→</span>
+                <a id="creditLink" class="credit-link" href="#">哐哐的个人站。</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden">
+    <span id="toastText"></span>
+    <button id="toastAction" class="toast-action hidden"></button>
+    <button id="toastClose" class="toast-close" data-i18n-title="关闭">×</button>
+  </div>
+
+  <script src="./i18n.js"></script>
+  <script src="./manager.js"></script>
+</body>
+</html>

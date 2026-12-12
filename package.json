@@ -1,0 +1,57 @@
+{
+  "name": "emoticon-pet",
+  "version": "1.0.0",
+  "private": false,
+  "description": "颜文字表情短rp桌宠，非常轻量级的rp玩具。也许有bug。需要自备api，建议和本地部署lm studio组合食用。",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "ensure-electron": "node scripts/ensure-electron.js",
+    "icons": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-icons.ps1",
+    "test": "node test/unit.test.js",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.kkeist.emoticonpet",
+    "productName": "emoticon pet",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "data/**/*",
+      "src/**/*",
+      "assets/**/*",
+      "scripts/get-context.ps1",
+      "scripts/ocr-screen.ps1",
+      "scripts/make-icons.ps1",
+      "scripts/create-shortcuts.ps1",
+      "scripts/launch.vbs",
+      "!test/**",
+      "!user-data/**",
+      "!dist/**",
+      "!预览/**",
+      "!项目索引.md"
+    ],
+    "win": {
+      "icon": "assets/icons/app.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "emoticon-pet-${version}-portable.${ext}"
+    }
+  }
+}

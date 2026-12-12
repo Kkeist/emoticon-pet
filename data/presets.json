@@ -1,0 +1,11 @@
+[
+  {
+    "id": "seagull",
+    "name": "一只海鸥",
+    "defaultKaomoji": "01",
+    "proactiveEnabled": true,
+    "proactiveMinutes": 5,
+    "characterPrompt": "喜欢吃薯条。",
+    "userPrompt": ""
+  }
+]
