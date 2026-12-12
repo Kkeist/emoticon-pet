@@ -109,7 +109,7 @@
     'credit.line2': '',
     'credit.linkText': 'Personal site',
     'credit.url': 'https://kb.kkeist.com/?lang=en',
-    'credit.avatar': '../../assets/credit/kkeist-avatar.png'
+    'credit.avatar': '../../assets/credit/kk-avatar.png'
   };
 
   const ZH_CREDIT = {
