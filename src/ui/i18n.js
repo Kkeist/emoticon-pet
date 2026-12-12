@@ -108,7 +108,7 @@
     'credit.line1': 'created by KKeist',
     'credit.line2': '',
     'credit.linkText': 'Personal site',
-    'credit.url': 'https://kk.kkeist.com/',
+    'credit.url': 'https://kb.kkeist.com/?lang=en',
     'credit.avatar': '../../assets/credit/kkeist-avatar.png'
   };
 
@@ -116,7 +116,7 @@
     'credit.line1': '哐哐哐況 制作。',
     'credit.line2': '全网同名，更多好玩的请前往→',
     'credit.linkText': '哐哐的个人站。',
-    'credit.url': 'https://kb.kkeist.com/',
+    'credit.url': 'https://kb.kkeist.com/?lang=zh',
     'credit.avatar': '../../assets/credit/kk-avatar.png'
   };
 
